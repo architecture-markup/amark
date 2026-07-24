@@ -1,0 +1,23 @@
+name: Validate Architecture Markup
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # amark is not published to PyPI yet; install it straight from its repo.
+      # Pin to a tag or commit (e.g. @v0.1.0) once releases exist.
+      - name: Install amark
+        run: pip install "git+https://github.com/architecture-markup/amark.git"
+
+      - name: Validate catalog metadata
+        run: amark validate .

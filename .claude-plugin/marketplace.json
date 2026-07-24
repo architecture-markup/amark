@@ -1,0 +1,14 @@
+{
+  "name": "amark",
+  "owner": {
+    "name": "Wolfberry AB",
+    "email": "info@wolfberry.se"
+  },
+  "description": "The Architecture Markup (AMARK) plugin for Claude Code.",
+  "plugins": [
+    {
+      "name": "amark",
+      "source": "./"
+    }
+  ]
+}

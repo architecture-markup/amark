@@ -1,0 +1,25 @@
+# Pinned toolchain for building amark's sdist and wheel (SC-5): the build
+# frontend, the setuptools backend and their dependencies. CI, the publish
+# workflow and the Dockerfile install it with --require-hashes and build with
+# --no-isolation, so the build backend is never fetched unpinned.
+#
+# Policy: pin exact versions with the SHA-256 of every file of the release, and
+# only adopt a version that has been released for at least 7 days. Release
+# dates (the comment above each pin) verified on PyPI 2026-12-05. Needs Python
+# 3.11 or later (build needs tomli on 3.10; setuptools needs 3.10).
+# released 2024-09-06
+build==1.2.2 \
+    --hash=sha256:119b2fb462adef986483438377a13b2f42064a2a3a4161f24a0cca698a07ac8c \
+    --hash=sha256:277ccc71619d98afdd841a0e96ac9fe1593b823af481d3b0cea748e8894e0613
+# released 2026-04-24
+packaging==26.2 \
+    --hash=sha256:5fc45236b9446107ff2415ce77c807cee2862cb6fac22b8a73826d0693b0980e \
+    --hash=sha256:ff452ff5a3e828ce110190feff1178bb1f2ea2281fa2075aadb987c2fb221661
+# released 2026-09-16
+pyproject_hooks==1.3.3 \
+    --hash=sha256:5fc53fdac9f7bd63fbcdc868fb5f90b4784d78a53a3d3388cd738b807441a20b \
+    --hash=sha256:defda19b854fa0d3bd4f76ea4ddcba8abd7dcfcdd585a6690ade050744fc5f43
+# released 2026-10-20
+setuptools==84.2.1 \
+    --hash=sha256:3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc \
+    --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2

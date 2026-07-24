@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Name-reservation / placeholder package for the `amark` id on NuGet.
+       It ships no assemblies (IncludeBuildOutput=false) - just metadata and a
+       README pointing to the real tooling (the `amark` CLI on PyPI). -->
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <PackageId>amark</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Wolfberry AB</Authors>
+    <Company>Wolfberry AB</Company>
+    <Description>Architecture Markup (AMARK) - a lightweight metadata layer for making repositories self-describing. This NuGet id is reserved by Wolfberry AB; the reference CLI ships as `amark` on PyPI. See https://github.com/architecture-markup/amark</Description>
+    <PackageProjectUrl>https://github.com/architecture-markup/amark</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/architecture-markup/amark</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>architecture;markup;architecture-markup;amark;metadata;c4;togaf;archimate</PackageTags>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <NoWarn>NU5128</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

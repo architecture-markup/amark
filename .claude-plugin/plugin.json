@@ -1,0 +1,8 @@
+{
+  "name": "amark",
+  "description": "Introduce Architecture Markup (AMARK) to a repository, or every repository in a directory, and generate a C4 architecture document.",
+  "author": { "name": "Wolfberry AB", "email": "info@wolfberry.se" },
+  "homepage": "https://architecture-markup.org",
+  "repository": "https://github.com/architecture-markup/amark",
+  "license": "MIT"
+}
