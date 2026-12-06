@@ -6,7 +6,7 @@ requires-python = ">=3.11"
 dependencies = ["PyYAML>=6.0"]
 readme = "README.md"
 license = "MIT"
-authors = [{name = "Wolfberry AB", email = "info@wolfberry.se"}]
+authors = [{name = "Wolfberry AB"}]
 classifiers = [
     "Programming Language :: Python :: 3",
 ]
