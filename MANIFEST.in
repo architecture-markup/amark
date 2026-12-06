@@ -1,0 +1,2 @@
+# The tests need repository files (scripts/, docs/) that the sdist does not ship.
+prune tests
