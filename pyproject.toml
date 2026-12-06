@@ -11,6 +11,12 @@ classifiers = [
     "Programming Language :: Python :: 3",
 ]
 
+[project.urls]
+Homepage = "https://architecture-markup.org"
+Source = "https://github.com/architecture-markup/amark"
+Documentation = "https://github.com/architecture-markup/amark/blob/main/docs/architecture-markup-spec.md"
+Issues = "https://github.com/architecture-markup/amark/issues"
+
 [project.scripts]
 amark = "amark.cli:main"
 
