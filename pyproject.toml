@@ -1,0 +1,36 @@
+[project]
+name = "amark"
+version = "0.1.0"
+description = "A lightweight metadata layer for making repositories self-describing"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0"]
+readme = "README.md"
+license = "MIT"
+authors = [{name = "Wolfberry AB"}]
+classifiers = [
+    "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Homepage = "https://architecture-markup.org"
+Source = "https://github.com/architecture-markup/amark"
+Documentation = "https://github.com/architecture-markup/amark/blob/main/docs/architecture-markup-spec.md"
+Issues = "https://github.com/architecture-markup/amark/issues"
+
+[project.scripts]
+amark = "amark.cli:main"
+
+[project.optional-dependencies]
+build = ["pyinstaller>=6,<7"]
+
+[build-system]
+# Pinned with hashes in requirements-dist.txt; 77 is the first with SPDX `license`.
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["amark*"]

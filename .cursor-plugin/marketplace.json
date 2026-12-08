@@ -1,0 +1,12 @@
+{
+  "name": "amark",
+  "owner": {
+    "name": "Wolfberry AB"
+  },
+  "plugins": [
+    {
+      "name": "amark",
+      "source": "./"
+    }
+  ]
+}

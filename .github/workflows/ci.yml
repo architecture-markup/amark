@@ -1,0 +1,76 @@
+# Run the unittest suite on every push and PR. Actions are pinned to commit
+# SHAs and Python deps to exact versions with hashes
+# (requirements-*.txt).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  # Build the sdist and wheel once with the pinned toolchain. The test jobs
+  # install this wheel, and publish.yml uploads this artifact to PyPI.
+  dist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - name: Build sdist and wheel (pinned toolchain, no build isolation)
+        run: |
+          pip install --require-hashes -r requirements-dist.txt
+          python -m build --no-isolation
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-dist
+          path: dist/
+          if-no-files-found: error
+
+  test:
+    needs: dist
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: python-dist
+          path: dist/
+      - name: Install package (pinned dependencies)
+        run: |
+          pip install --require-hashes -r requirements-pinned.txt
+          pip install --no-deps --no-index dist/*.whl
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Check release metadata
+        run: python scripts/check_release.py
+      - name: Check tag matches package version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: python scripts/check_release.py "$GITHUB_REF_NAME"
+      - name: Validate repository metadata
+        run: python -m amark.cli validate --strict . -q
+      - name: Validate the sample corpus (dogfood)
+        run: python -m amark.cli validate --strict samples -q
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - name: Install pip-audit (pinned)
+        run: python -m pip install --require-hashes -r requirements-audit.txt
+      - name: Audit pinned dependencies for known vulnerabilities
+        run: pip-audit --no-deps --disable-pip -r requirements-pinned.txt -r requirements-build.txt -r requirements-dist.txt

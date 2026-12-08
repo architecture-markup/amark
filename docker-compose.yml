@@ -1,0 +1,7 @@
+services:
+  amark:
+    build: .
+    volumes:
+      - .:/app:cached
+    working_dir: /app
+    entrypoint: ["python", "-m", "amark.cli"]

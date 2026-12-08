@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architecture-markup.org/schema/scan-index.schema.json",
+  "title": "AMARK scan index",
+  "description": "Output of `amark scan --format json` for a repository that passes `amark validate`. One entry per file that declares an id, so a source marker and the definition of the same id are separate entries.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "kind", "links", "attributes", "source"],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "description": "Canonical (upper-case) id, spec Section 5.2.",
+        "type": "string",
+        "pattern": "^[A-Z0-9]+(-[A-Z0-9]+)*$"
+      },
+      "kind": {
+        "description": "Canonical (lower-case) kind; empty for an identity declaration.",
+        "type": "string"
+      },
+      "links": {
+        "description": "Links in the string form relation:TARGET, spec Section 5.4.",
+        "type": "array",
+        "items": { "type": "string", "pattern": "^[^:]+:[A-Z0-9]+(-[A-Z0-9]+)*$" }
+      },
+      "attributes": {
+        "description": "Every other amark- key, with the prefix removed. Dates are strings.",
+        "type": "object"
+      },
+      "source": {
+        "description": "Path of the file, relative to the scanned root. `amark import` appends `#document-N` for the YAML document in the file.",
+        "type": "string"
+      }
+    }
+  }
+}

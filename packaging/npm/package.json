@@ -1,0 +1,45 @@
+{
+  "name": "@architecture-markup/amark",
+  "version": "0.1.0",
+  "description": "Architecture Markup (AMARK) CLI - make your repository self-describing. Wraps the standalone binary (no Python required).",
+  "homepage": "https://github.com/architecture-markup/amark",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/architecture-markup/amark.git"
+  },
+  "keywords": [
+    "architecture",
+    "architecture-markup",
+    "amark",
+    "c4",
+    "togaf",
+    "archimate",
+    "metadata"
+  ],
+  "bin": {
+    "amark": "bin/amark.js"
+  },
+  "scripts": {
+    "postinstall": "node install.js"
+  },
+  "files": [
+    "bin/amark.js",
+    "install.js"
+  ],
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
