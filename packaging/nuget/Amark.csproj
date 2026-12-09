@@ -7,7 +7,7 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <PackageId>amark</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>Wolfberry AB</Authors>
     <Company>Wolfberry AB</Company>
     <Description>Architecture Markup (AMARK) is a lightweight metadata layer for making repositories self-describing. Wolfberry AB reserves this NuGet id. The reference CLI is published as amark on PyPI. See https://github.com/architecture-markup/amark</Description>

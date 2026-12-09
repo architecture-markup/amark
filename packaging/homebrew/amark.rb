@@ -9,22 +9,22 @@
 class Amark < Formula
   desc "Architecture Markup - make your repository self-describing"
   homepage "https://github.com/architecture-markup/amark"
-  version "0.1.0"
+  version "0.1.1"
   license "MIT"
 
   on_macos do
     depends_on arch: :arm64
-    url "https://github.com/architecture-markup/amark/releases/download/v0.1.0/amark-macos-arm64"
+    url "https://github.com/architecture-markup/amark/releases/download/v0.1.1/amark-macos-arm64"
     sha256 "0000000000000000000000000000000000000000000000000000000000000000" # REPLACE: amark-macos-arm64
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/architecture-markup/amark/releases/download/v0.1.0/amark-linux-arm64"
+      url "https://github.com/architecture-markup/amark/releases/download/v0.1.1/amark-linux-arm64"
       sha256 "0000000000000000000000000000000000000000000000000000000000000000" # REPLACE: amark-linux-arm64
     end
     on_intel do
-      url "https://github.com/architecture-markup/amark/releases/download/v0.1.0/amark-linux-x64"
+      url "https://github.com/architecture-markup/amark/releases/download/v0.1.1/amark-linux-x64"
       sha256 "0000000000000000000000000000000000000000000000000000000000000000" # REPLACE: amark-linux-x64
     end
   end

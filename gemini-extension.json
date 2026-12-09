@@ -1,5 +1,5 @@
 {
   "name": "amark",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Introduce Architecture Markup (AMARK) to a repository, or every repository in a directory, and generate a C4 architecture document."
 }
